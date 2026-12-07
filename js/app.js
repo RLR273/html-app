@@ -222,3 +222,12 @@ levelButtons.forEach((button) => {
 });
 
 newGame();
+
+// ---------- Offline support ----------
+// Registers the service worker (sw.js), which saves the app on the phone
+// so it still opens without an internet connection.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js");
+  });
+}
