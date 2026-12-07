@@ -3,22 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HTML App</title>
+  <meta name="theme-color" content="#1e3a5f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Noughts &amp; Crosses">
+  <title>Noughts &amp; Crosses</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-    <h1>HTML App</h1>
-  </header>
+  <main class="app">
+    <h1>Noughts &amp; Crosses</h1>
 
-  <main>
-    <p id="message">Hello, world!</p>
-    <button id="action-button" type="button">Click me</button>
+    <!-- Choose how hard the computer plays -->
+    <div class="difficulty" role="group" aria-label="Difficulty">
+      <button type="button" class="level" data-level="easy">Easy</button>
+      <button type="button" class="level selected" data-level="medium">Medium</button>
+      <button type="button" class="level" data-level="hard">Hard</button>
+    </div>
+
+    <!-- Tells the player whose turn it is, or who won -->
+    <p id="status" class="status" aria-live="polite">Your turn — you are X</p>
+
+    <!-- The 3x3 board. Each square is a button so it can be tapped. -->
+    <div id="board" class="board">
+      <button type="button" class="cell" data-index="0" aria-label="Square 1"></button>
+      <button type="button" class="cell" data-index="1" aria-label="Square 2"></button>
+      <button type="button" class="cell" data-index="2" aria-label="Square 3"></button>
+      <button type="button" class="cell" data-index="3" aria-label="Square 4"></button>
+      <button type="button" class="cell" data-index="4" aria-label="Square 5"></button>
+      <button type="button" class="cell" data-index="5" aria-label="Square 6"></button>
+      <button type="button" class="cell" data-index="6" aria-label="Square 7"></button>
+      <button type="button" class="cell" data-index="7" aria-label="Square 8"></button>
+      <button type="button" class="cell" data-index="8" aria-label="Square 9"></button>
+    </div>
+
+    <!-- Running score -->
+    <div class="scores">
+      <div class="score"><span class="label">You (X)</span><span id="score-player">0</span></div>
+      <div class="score"><span class="label">Draws</span><span id="score-draw">0</span></div>
+      <div class="score"><span class="label">Computer (O)</span><span id="score-computer">0</span></div>
+    </div>
+
+    <button type="button" id="new-game" class="new-game">New game</button>
   </main>
-
-  <footer>
-    <small>Built with plain HTML, CSS and JavaScript.</small>
-  </footer>
 
   <script src="js/app.js"></script>
 </body>

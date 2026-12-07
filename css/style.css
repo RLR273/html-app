@@ -1,3 +1,4 @@
+/* ---------- Basics ---------- */
 *,
 *::before,
 *::after {
@@ -8,40 +9,152 @@ body {
   margin: 0;
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.5;
-  color: #1f2328;
-  background: #f6f8fa;
+  color: #ffffff;
+  background: linear-gradient(160deg, #1e3a5f, #0f1f33);
+  /* Stop the page zooming when tapping quickly on phones */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
-header,
-footer {
-  padding: 1rem 2rem;
-  background: #ffffff;
-  border-bottom: 1px solid #d0d7de;
+.app {
+  width: 100%;
+  max-width: 420px;
+  padding: 1.5rem 1rem;
+  text-align: center;
 }
 
-footer {
-  border-top: 1px solid #d0d7de;
-  border-bottom: none;
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.8rem;
 }
 
-main {
+/* ---------- Difficulty buttons ---------- */
+.difficulty {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.level {
   flex: 1;
-  padding: 2rem;
-}
-
-button {
-  padding: 0.5rem 1rem;
+  padding: 0.6rem;
   font: inherit;
   color: #ffffff;
-  background: #0969da;
-  border: none;
-  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
   cursor: pointer;
 }
 
-button:hover {
-  background: #0550ae;
+.level.selected {
+  background: #ffffff;
+  color: #1e3a5f;
+  border-color: #ffffff;
+  font-weight: 700;
+}
+
+/* ---------- Status message ---------- */
+.status {
+  min-height: 1.5em;
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* ---------- The board ---------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+  aspect-ratio: 1 / 1; /* keep it square */
+  margin-bottom: 1.25rem;
+}
+
+.cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  font: inherit;
+  font-size: clamp(3rem, 18vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell:not(:disabled):active {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.cell.x {
+  color: #ff6b6b;
+}
+
+.cell.o {
+  color: #4dd4ff;
+}
+
+/* Highlight the three squares in a winning line */
+.cell.win {
+  background: rgba(255, 215, 0, 0.3);
+}
+
+/* ---------- Scores ---------- */
+.scores {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.score {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+.score .label {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.score span:last-child {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* ---------- New game button ---------- */
+.new-game {
+  width: 100%;
+  padding: 0.9rem;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1e3a5f;
+  background: #ffd700;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.new-game:active {
+  transform: scale(0.98);
 }
