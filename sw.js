@@ -5,7 +5,7 @@
 //   - When you're offline, it uses the saved copy instead.
 // So you always get updates when online, and the game still opens offline.
 
-const CACHE_NAME = "noughts-and-crosses-v1";
+const CACHE_NAME = "noughts-and-crosses-v2";
 
 const FILES_TO_SAVE = [
   "./",
@@ -31,7 +31,9 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((names) =>
       Promise.all(
-        names.filter((name) => name !== CACHE_NAME).map((name) => caches.delete(name))
+        names
+          // Only this game's old caches, so other apps in the repo (like car-checks) keep theirs
+          .filter((name) => name.startsWith("noughts-and-crosses-") && name !== CACHE_NAME).map((name) => caches.delete(name))
       )
     )
   );

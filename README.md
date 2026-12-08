@@ -1,3 +1,22 @@
+# HTML apps
+
+Small phone-friendly web apps, hosted on GitHub Pages.
+
+| App | Link | Folder |
+|---|---|---|
+| Noughts & Crosses | https://rlr273.github.io/html-app/ | (top level) |
+| Car Checks | https://rlr273.github.io/html-app/car-checks/ | `car-checks/` |
+
+## Car Checks
+
+Tracks when your car's MOT, tax, insurance, servicing, tyre and fluid checks, and cleaning were last done, and shows when each is next due. Overdue jobs show in red and jobs due soon in yellow. You can change any interval.
+
+- Your dates are saved on the phone (localStorage) and never leave it
+- **Save backup file** / **Restore from file** to move your dates to a new phone
+- Works offline and can be added to the home screen like an app
+
+Files: `car-checks/index.html` (layout), `css/style.css` (look), `js/app.js` (the list of checks, due-date maths and saving), `sw.js` (offline), `manifest.webmanifest` and `icons/` (installing on a phone).
+
 # Noughts & Crosses
 
 A noughts and crosses (tic-tac-toe) game you play against the computer, built with plain HTML, CSS and JavaScript.
