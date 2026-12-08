@@ -9,11 +9,13 @@ Small phone-friendly web apps, hosted on GitHub Pages.
 
 ## Car Checks
 
-Tracks when your car's MOT, tax, insurance, servicing, tyre and fluid checks, and cleaning were last done, and shows when each is next due. Overdue jobs show in red and jobs due soon in yellow. You can change any interval.
+Tracks when your car's MOT, tax, insurance, servicing, tyre and fluid checks, and cleaning were last done, and shows when each is next due. It has five tabs along the bottom:
 
-- Your dates are saved on the phone (localStorage) and never leave it
-- **Save backup file** / **Restore from file** to move your dates to a new phone
-- Works offline and can be added to the home screen like an app
+- **Dashboard**: red / amber / green totals, a colour-coded light for every check, and a place to add dates for checks that don't have one yet
+- **Overdue** (red), **Upcoming** (amber, due soon) and **In date** (green): the checks in each state, where you can tap **Done today** or pick a date
+- **Settings**: change how often routine checks come round (legal and admin ones are fixed), choose when a check turns amber, and save or restore a backup file
+
+Your dates are saved on the phone (localStorage) and never leave it. The app works offline and can be added to the home screen.
 
 Files: `car-checks/index.html` (layout), `css/style.css` (look), `js/app.js` (the list of checks, due-date maths and saving), `sw.js` (offline), `manifest.webmanifest` and `icons/` (installing on a phone).
 

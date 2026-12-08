@@ -1,5 +1,6 @@
 /* Car Checks: a yellow UK number plate heading a service book.
-   Colours: off-white (or charcoal in dark mode), plate yellow, red for overdue. */
+   Colours: off-white (or charcoal in dark mode), plate yellow,
+   and red / amber / green for overdue / due soon / in date. */
 
 :root {
   color-scheme: light dark;
@@ -9,8 +10,10 @@
   --mute: light-dark(#5b5e64, #a6a9ae);
   --line: light-dark(#dcdcd5, #2f3236);
   --plate: #ffd400;
-  --red: light-dark(#c8102e, #ff6274);
-  --ok: light-dark(#0b6e75, #5cc6cd);
+  --red: light-dark(#c8102e, #ff5c6e);
+  --amber: light-dark(#e08600, #ffad33);
+  --green: light-dark(#1d8a3e, #4cc771);
+  --ok: var(--green);
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -31,7 +34,7 @@ button, input, select { font: inherit; color: inherit; }
 .wrap {
   max-width: 920px;
   margin: 0 auto;
-  padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
 
 h1 { font-size: clamp(32px, 6vw, 48px); }
@@ -93,8 +96,8 @@ h1 { font-size: clamp(32px, 6vw, 48px); }
 /* Status badges */
 .badge { display: inline-block; border-radius: 6px; padding: 3px 9px; font: 600 15px "Barlow Condensed", sans-serif; white-space: nowrap; }
 .s-over .badge  { background: var(--red); color: #fff; }
-.s-soon .badge  { background: var(--plate); color: #111; }
-.s-ok .badge    { border: 1.5px solid var(--ok); color: var(--ok); }
+.s-soon .badge  { background: var(--amber); color: #111; }
+.s-ok .badge    { background: var(--green); color: #fff; }
 .s-unset .badge { border: 1.5px dashed var(--line); color: var(--mute); }
 
 .empty { padding: 24px; text-align: center; color: var(--mute); border: 1.5px dashed var(--line); border-radius: 12px; }
@@ -123,3 +126,81 @@ h1 { font-size: clamp(32px, 6vw, 48px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---- Tabs ---- */
+.view[hidden] { display: none; }
+.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: var(--card); border-top: 1px solid var(--line);
+  padding: 4px max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left));
+}
+.tabs a {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  min-height: 56px; padding: 6px 2px; justify-content: center;
+  color: var(--mute); text-decoration: none; font-size: 12px; font-weight: 600; border-radius: 10px;
+}
+.tabs a[aria-current="page"] { color: var(--ink); background: light-dark(#f0efe8, #26292d); }
+.tabs svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tabs span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.count {
+  position: absolute; top: 2px; left: calc(50% + 6px);
+  min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px;
+  font: 700 12px/20px Barlow, sans-serif; text-align: center;
+}
+.count:empty { display: none; }
+.count.red { background: var(--red); color: #fff; }
+.count.amber { background: var(--amber); color: #111; }
+@media (min-width: 700px) { .tabs { max-width: 720px; margin: 0 auto 12px; border: 1px solid var(--line); border-radius: 16px; bottom: 0; } }
+
+/* ---- Dashboard: red / amber / green ---- */
+.rag { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 18px 0 10px; }
+.tile {
+  display: flex; flex-direction: column; gap: 2px; padding: 14px 14px 12px; border-radius: 14px;
+  text-decoration: none; min-height: 110px; justify-content: space-between;
+}
+.tile strong { font: 700 clamp(40px, 12vw, 64px)/1 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; }
+.tile span { font-weight: 600; font-size: 15px; }
+.tile.r { background: var(--red); color: #fff; }
+.tile.a { background: var(--amber); color: #111; }
+.tile.g { background: var(--green); color: #fff; }
+.tile.zero { opacity: .45; }
+.ragbar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--line); margin-bottom: 6px; }
+.ragbar i { display: block; height: 100%; }
+.ragbar .r { background: var(--red); } .ragbar .a { background: var(--amber); } .ragbar .g { background: var(--green); }
+.ragnote { font-size: 14px; color: var(--mute); margin: 0 0 8px; }
+
+.board h2, .sh { font-size: 22px; margin: 24px 0 8px; }
+.lights { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 6px; }
+.lights a {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; color: var(--ink); text-decoration: none;
+}
+.lights .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.lights .nm2 { flex: 1; font-weight: 500; }
+.lights em { font-style: normal; font-size: 13px; color: var(--mute); white-space: nowrap; }
+.dot.over { background: var(--red); } .dot.soon { background: var(--amber); } .dot.ok { background: var(--green); }
+.dot.unset { border: 2px dashed var(--mute); }
+
+/* Task rows inside tabs: no interval column any more */
+.row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.3fr) minmax(0, 1fr); }
+@media (max-width: 640px) { .row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nm nx" "ld ld"; } }
+
+/* ---- Settings ---- */
+.freq { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
+.freq li {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; min-height: 56px;
+}
+.freq .nm2 { font-weight: 500; flex: 1; line-height: 1.3; }
+.freq .in { flex: none; }
+.freq .in { margin: 0; align-items: center; }
+.freq input, .freq select, .field select { border: 1.5px solid var(--line); background: var(--bg); border-radius: 8px; padding: 8px; font-size: 16px; min-height: 44px; }
+.freq input { width: 4.2em; }
+.freq .fixed { color: var(--mute); font-size: 14px; }
+.freq .reset { background: none; border: 0; color: var(--mute); text-decoration: underline; cursor: pointer; font-size: 13px; min-height: 44px; }
+.freq h3 { font-size: 18px; margin: 14px 0 6px; color: var(--mute); }
+.field { display: block; font-size: 14px; color: var(--mute); }
+.field select { display: block; width: 100%; max-width: 460px; margin-top: 4px; color: var(--ink); }
+.note { font-size: 14px; color: var(--mute); }
+.nx .sub { color: var(--mute); font-weight: 500; font-size: 13px; }

@@ -19,41 +19,101 @@
 </head>
 <body>
   <main class="wrap">
-    <h1>Car checks</h1>
-    <p class="lede">Enter when each job was last done and the next due date is worked out for you. Everything is saved on this phone.</p>
 
-    <!-- The yellow "number plate" showing the most urgent job -->
-    <div class="plate" id="plate" aria-live="polite">
-      <small>Next up</small><strong>Add your dates</strong>
-    </div>
+    <!-- ===== Dashboard tab ===== -->
+    <section class="view" id="view-dashboard" aria-labelledby="h-dash">
+      <h1 id="h-dash">Car checks</h1>
 
-    <!-- Filter buttons: All, Needs attention, and one per group -->
-    <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+      <!-- The yellow "number plate" showing the most urgent job -->
+      <div class="plate" id="plate" aria-live="polite">
+        <small>Next up</small><strong>Add your dates</strong>
+      </div>
 
-    <div class="bar">
-      <span id="saved"></span>
-      <label>Sort
-        <select id="sort">
-          <option value="due">By due date</option>
-          <option value="group">By group</option>
+      <!-- Red / amber / green totals. Tapping one opens that tab. -->
+      <div class="rag" id="rag"></div>
+      <div class="ragbar" id="ragbar" aria-hidden="true"></div>
+
+      <!-- Every check as a coloured light, by group -->
+      <div id="board"></div>
+
+      <!-- Checks with no date yet -->
+      <div id="unset"></div>
+    </section>
+
+    <!-- ===== Overdue / Upcoming / In date tabs (lists drawn by js/app.js) ===== -->
+    <section class="view" id="view-overdue" hidden>
+      <h1>Overdue</h1>
+      <p class="lede">Past their due date. Tap <b>Done today</b> once you've sorted one.</p>
+      <ul class="list" id="list-overdue"></ul>
+    </section>
+
+    <section class="view" id="view-upcoming" hidden>
+      <h1>Upcoming</h1>
+      <p class="lede" id="lede-upcoming">Coming up soon, most urgent first.</p>
+      <ul class="list" id="list-upcoming"></ul>
+    </section>
+
+    <section class="view" id="view-indate" hidden>
+      <h1>In date</h1>
+      <p class="lede">Done recently and not due for a while, soonest first.</p>
+      <ul class="list" id="list-indate"></ul>
+    </section>
+
+    <!-- ===== Settings tab ===== -->
+    <section class="view" id="view-settings" hidden>
+      <h1>Settings</h1>
+
+      <h2 class="sh">How often</h2>
+      <p class="lede">Change how often each routine check comes round. Legal and admin dates are fixed by law or by your renewal cycle, so they can't be changed.</p>
+      <div id="freq"></div>
+
+      <h2 class="sh">Amber warning</h2>
+      <p class="lede">When a check turns amber before it's due.</p>
+      <label class="field">Turn amber
+        <select id="amber">
+          <option value="auto">Automatically (a tenth of the interval, up to 30 days)</option>
+          <option value="3">3 days before</option>
+          <option value="7">1 week before</option>
+          <option value="14">2 weeks before</option>
+          <option value="30">30 days before</option>
         </select>
       </label>
-    </div>
 
-    <!-- The list of checks is drawn here by js/app.js -->
-    <ul class="list" id="list"></ul>
-
-    <section class="backup">
-      <h2>Back up your dates</h2>
-      <p>Your dates live only on this phone. Save a backup file now and then, so you can restore them if you change phone or clear your browser data.</p>
+      <h2 class="sh">Back up your dates</h2>
+      <p class="lede">Your dates are saved only on this phone. Save a backup file now and then, so you can restore them if you change phone or clear your browser data.</p>
       <div class="btns">
         <button type="button" id="export">Save backup file</button>
         <label class="btn">Restore from file<input type="file" id="import" accept="application/json,.json" hidden></label>
       </div>
-    </section>
+      <p class="note" id="saved"></p>
 
-    <p class="foot">Intervals are typical UK guidance and you can change any of them. Your car's handbook and service schedule take priority. "Due soon" means within about a tenth of the interval, up to 30 days ahead.</p>
+      <p class="foot">Intervals are typical UK guidance. Your car's handbook and service schedule take priority.</p>
+    </section>
   </main>
+
+  <!-- ===== Tab bar along the bottom ===== -->
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <a href="#dashboard" data-tab="dashboard">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+      <span>Dashboard</span>
+    </a>
+    <a href="#overdue" data-tab="overdue">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17v.5"/></svg>
+      <span>Overdue</span><b class="count red" id="n-overdue"></b>
+    </a>
+    <a href="#upcoming" data-tab="upcoming">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>Upcoming</span><b class="count amber" id="n-upcoming"></b>
+    </a>
+    <a href="#indate" data-tab="indate">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+      <span>In date</span>
+    </a>
+    <a href="#settings" data-tab="settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      <span>Settings</span>
+    </a>
+  </nav>
 
   <script src="js/app.js"></script>
 </body>
