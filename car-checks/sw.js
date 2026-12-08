@@ -2,7 +2,7 @@
 // "Network first": online, it fetches the newest version and keeps a copy;
 // offline, it uses the saved copy. Your dates are in localStorage, not here.
 
-const CACHE_NAME = "car-checks-v2";
+const CACHE_NAME = "car-checks-v3";
 
 const FILES_TO_SAVE = [
   "./",
